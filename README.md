@@ -1,6 +1,19 @@
 # MLOps Turbofan Anomaly Detection
 
+### Phase 1: Data Pipeline (Current Focus in Notebooks)
+1. **Data Ingestion:** Load the raw, space-separated CMAPSS text files into PySpark.
+2. **Data Preparation:** Map the 26 columns to the logical schema (Unit, Cycles, Settings, Sensors) and calculate the Target Variable (Remaining Useful Life - RUL).
+3. **Data Exploration (EDA):** Visualize degradation trends over time and identify/drop constant sensors.
 
+### Phase 2: Machine Learning & Experimentation
+4. **Feature Engineering:** Apply rolling averages via PySpark Window functions to reduce sensor noise.
+5. **Model Training:** Train regression models (e.g., Random Forest) to predict RUL.
+6. **Experiment Tracking:** Log training parameters, metrics (RMSE, MAE), and models using MLflow.
+
+### Phase 3: Production & DevOps
+7. **Modularization:** Convert validated notebook code into executable Python scripts inside the `src/` directory.
+8. **CI/CD:** Automate testing and security checks (SAST, Secret Detection) via `.gitlab-ci.yml`.
+9. **Deployment:** Containerize the application using Docker and orchestrate via Kubernetes.
 
 ## Getting started
 
